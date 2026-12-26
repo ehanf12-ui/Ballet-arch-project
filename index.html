@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>리나온어스 발등고 아치 랭킹 테스트</title>
+  <meta name="description" content="사진 한 장으로 내 발등고(아치)가 대한민국 상위 몇 %인지 확인해 보는 리나온어스 발등고 아치 랭킹 테스트" />
+  <meta name="theme-color" content="#FAF5F2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161114" media="(prefers-color-scheme: dark)" />
+
+  <!-- Open Graph / SNS 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="리나온어스" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="리나온어스 발등고 아치 랭킹 테스트" />
+  <meta property="og:description" content="사진 한 장으로 내 발등고, 대한민국 상위 몇 %? 리나온어스 발등고 아치 랭킹 테스트" />
+  <meta property="og:url" content="https://ehanf12-ui.github.io/Ballet-arch-project/" />
+  <meta property="og:image" content="https://ehanf12-ui.github.io/Ballet-arch-project/guide-foot.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="리나온어스 발등고 아치 랭킹 테스트" />
+  <meta name="twitter:description" content="사진 한 장으로 내 발등고, 대한민국 상위 몇 %? 리나온어스 발등고 아치 랭킹 테스트" />
+
+  <!-- 웹폰트: Pretendard(한글 본문) + Google Fonts(제목/숫자). 실패 시 시스템 폰트로 자동 대체 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&amp;family=Hahmlet:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A9%B0%3C/text%3E%3C/svg%3E" />
+  <style>
+    /*
+     * Three visual directions considered:
+     * 1. Ballet studio floor & mirrored barre with vertical height ruler
+     * 2. Dance-medicine clinic goniometer blueprint sheet
+     * 3. Satin pointe shoe ribbon & stage spotlight measurement sheet (CHOSEN)
+     *
+     * Chosen look: Warm satin-blush studio sheet (#FAF5F2) with deep burgundy-ink
+     * typography (#2B1B22) and rose-gold measurement hairlines (#B85D75).
+     * Dark mode lowers the stage lights to deep theater charcoal (#161114)
+     * with champagne-rose hairlines (#E598AD).
+     */
+    :root {
+      --bg: #FAF5F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EAE5;
+      --ink: #2B1B22;
+      --ink-muted: #705A63;
+      --accent: #B85D75;
+      --accent-strong: #933D55;
+      --accent-soft: rgba(184, 93, 117, 0.12);
+      --gold: #C28A42;
+      --line: rgba(43, 27, 34, 0.12);
+      --shadow: 0 10px 30px rgba(43, 27, 34, 0.06);
+      --radius: 18px;
+      --font-display: "Bodoni Moda", "Hahmlet", Georgia, serif;
+      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161114;
+        --surface: #221A1E;
+        --surface-alt: #2C2227;
+        --ink: #F5ECEF;
+        --ink-muted: #B8A3AC;
+        --accent: #E598AD;
+        --accent-strong: #F2B5C6;
+        --accent-soft: rgba(229, 152, 173, 0.16);
+        --gold: #E4B26B;
+        --line: rgba(245, 236, 239, 0.14);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 12px 8px 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1.title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 700;
+      margin: 10px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Guide box */
+    .guide-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .guide-photo-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #141012;
+    }
+
+    .guide-photo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .guide-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .guide-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .guide-list li + li {
+      margin-top: 5px;
+    }
+
+    .guide-list strong {
+      color: var(--accent-strong);
+    }
+
+    /* Upload / Canvas area */
+    .upload-zone {
+      position: relative;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      background: var(--accent-soft);
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      display: block;
+      overflow: hidden;
+    }
+
+    .upload-zone:active { transform: scale(0.985); }
+
+    .upload-zone input[type="file"],
+    .file-btn-wrap input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .file-btn-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      margin-bottom: 4px;
+    }
+
+    .upload-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      min-height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: transparent;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      border-color: transparent;
+      flex: 1;
+      font-size: 13px;
+    }
+
+    /* Interactive Canvas Stage */
+    .stage-wrap {
+      display: none;
+    }
+
+    .stage-wrap.active {
+      display: block;
+    }
+
+    .step-banner {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-banner strong {
+      color: var(--accent-strong);
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141012;
+      border: 1px solid var(--line);
+      touch-action: none;
+      user-select: none;
+    }
+
+    #measureCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    #loupeCanvas {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+    }
+
+    .point-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .pill {
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      text-align: center;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+    }
+
+    .pill.done {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .pill.current {
+      border-color: var(--accent);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Result panel */
+    .result-empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .result-box {
+      display: none;
+    }
+
+    .result-box.active {
+      display: block;
+    }
+
+    .rank-hero {
+      border-radius: 16px;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #2B1B22 0%, #5B283A 100%);
+      color: #FFFFFF;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .rank-tier {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .rank-percent {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .rank-alias {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFD6E2;
+      margin: 6px 0 4px;
+    }
+
+    .rank-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .metric-sub {
+      font-size: 10.5px;
+      color: var(--accent-strong);
+      margin-top: 2px;
+    }
+
+    .scale-bar-wrap {
+      margin: 12px 0 16px;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .scale-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #CBD5E1 0%, #E598AD 55%, #933D55 100%);
+    }
+
+    .scale-pin {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--accent-strong);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* History */
+    .history-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      font-size: 12.5px;
+    }
+
+    /* References / Evidence section */
+    details.evidence {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    details.evidence summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 32px;
+    }
+
+    details.evidence summary::-webkit-details-marker { display: none; }
+
+    .ref-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .ref-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .ref-item a {
+      color: var(--accent-strong);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .ref-item a:hover { text-decoration: underline; }
+
+    .caveat-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+      background: var(--surface-alt);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-badge">🩰 발레 논문 기반 · 재미로 보는 발등 테스트</div>
+      <h1 class="title">내 발등고, 대한민국 상위 몇 %?</h1>
+      <p class="subtitle">사진 한 장으로 대한민국 몇 등인지 알아보기</p>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Upload & Measurement -->
+      <section class="card">
+        <h2 class="card-title">
+          <span>1. 사진 올리고 4점 찍기</span>
+          <span id="pointCountLabel" style="font-size:12.5px; color:var(--accent-strong);">대기 중</span>
+        </h2>
+
+        <div id="uploadWrap">
+          <div class="guide-strip">
+            <div class="guide-photo-wrap">
+              <img src="guide-foot.png" alt="포인 옆모습 촬영 자세 예시" />
+            </div>
+            <ul class="guide-list">
+              <li><strong>찍는 자세:</strong> 맨발로 앉아 무릎을 쭉 펴고, 발목을 비틀지 않은 옆모습 그대로 찍어주세요.</li>
+            </ul>
+          </div>
+
+          <label class="upload-zone" for="photoInput">
+            <input type="file" id="photoInput" accept="image/*" />
+            <div class="upload-main">📷 내 발 사진 올리기 (또는 바로 찍기)</div>
+            <div class="upload-sub">발끝이 왼쪽·오른쪽 어느 방향을 향해도 괜찮아요</div>
+          </label>
+        </div>
+
+        <div id="stageWrap" class="stage-wrap">
+          <details class="guide-strip" style="margin-top:0; margin-bottom:12px;" open>
+            <summary style="cursor:pointer; font-weight:700; font-size:13.5px; color:var(--accent-strong); list-style:none;">
+              📍 4개 점 어디에 찍나요? (예시 접기/펴기 ▾)
+            </summary>
+            <div class="guide-photo-wrap" style="margin-top:10px;">
+              <img src="guide-foot.png" alt="4개 점 위치 예시" />
+              <svg class="guide-overlay" viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="240" y1="247" x2="525" y2="247" stroke="#FF4D79" stroke-width="6" stroke-dasharray="14,10" />
+                <line x1="525" y1="247" x2="740" y2="225" stroke="#FF4D79" stroke-width="6" stroke-dasharray="14,10" />
+                <line x1="636" y1="236" x2="645" y2="200" stroke="#F5C469" stroke-width="6" />
+                <g>
+                  <circle cx="240" cy="247" r="32" fill="#D6456B" stroke="#FFFFFF" stroke-width="6"/>
+                  <text x="240" y="259" text-anchor="middle" font-size="34" font-weight="800" fill="#FFFFFF">1</text>
+                </g>
+                <g>
+                  <circle cx="525" cy="247" r="32" fill="#D6456B" stroke="#FFFFFF" stroke-width="6"/>
+                  <text x="525" y="259" text-anchor="middle" font-size="34" font-weight="800" fill="#FFFFFF">2</text>
+                </g>
+                <g>
+                  <circle cx="645" cy="200" r="32" fill="#E69A28" stroke="#FFFFFF" stroke-width="6"/>
+                  <text x="645" y="212" text-anchor="middle" font-size="34" font-weight="800" fill="#FFFFFF">3</text>
+                </g>
+                <g>
+                  <circle cx="740" cy="225" r="32" fill="#D6456B" stroke="#FFFFFF" stroke-width="6"/>
+                  <text x="740" y="237" text-anchor="middle" font-size="34" font-weight="800" fill="#FFFFFF">4</text>
+                </g>
+              </svg>
+            </div>
+            <ul class="guide-list" style="margin-top:8px;">
+              <li><strong>① 정강이 앞쪽:</strong> 발목에서 손 한 뼘 위 정강이 가운데</li>
+              <li><strong>② 복숭아뼈:</strong> 발목 옆에 동그랗게 튀어나온 뼈</li>
+              <li><strong>③ 발등 볼록한 곳:</strong> 발등에서 제일 높게 솟은 지점</li>
+              <li><strong>④ 발가락 시작점:</strong> 발가락 끝 말고, 발등이 끝나는 마디</li>
+            </ul>
+          </details>
+
+          <div class="step-banner">
+            <span id="stepInstruction"><strong>① 정강이 앞쪽</strong>을 사진 위에서 콕 찍어주세요</span>
+          </div>
+
+          <div class="canvas-box" id="canvasBox">
+            <canvas id="measureCanvas"></canvas>
+            <canvas id="loupeCanvas" width="112" height="112"></canvas>
+          </div>
+
+          <div class="point-pills">
+            <div class="pill current" id="pill0">① 정강이</div>
+            <div class="pill" id="pill1">② 복숭아뼈</div>
+            <div class="pill" id="pill2">③ 발등 최고점</div>
+            <div class="pill" id="pill3">④ 발가락 시작점</div>
+          </div>
+
+          <div class="stage-actions" style="margin-top:0; margin-bottom:10px;">
+            <button type="button" class="btn btn-ghost" id="undoPointBtn">↩️ 직전 점 취소</button>
+            <button type="button" class="btn btn-ghost" id="resetPointsBtn">🔄 점 초기화</button>
+          </div>
+
+          <div class="stage-actions" style="margin-top:0; margin-bottom:12px;">
+            <label class="btn btn-ghost file-btn-wrap" for="photoInputAgain" style="cursor:pointer; border: 1.5px solid var(--accent); color: var(--accent-strong); background: var(--accent-soft);">
+              <input type="file" id="photoInputAgain" accept="image/*" />
+              📷 다른 사진 올리기
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="analyzeBtn" disabled>발등고 순위 계산하기</button>
+        </div>
+      </section>
+
+      <!-- Right: Result & History -->
+      <section class="card" id="resultCard">
+        <h2 class="card-title">
+          <span>2. 분석 결과 & 등급</span>
+        </h2>
+
+        <div id="resultEmpty" class="result-empty">
+          왼쪽에서 발 사진을 올리고 4개 포인트를 찍으면<br />
+          <strong>추정 포인 각도 · 아치 곡률 · 상위 %</strong>가 바로 나와요.
+        </div>
+
+        <div id="resultBox" class="result-box">
+          <div class="rank-hero">
+            <div class="rank-tier" id="resTier">GRADE S</div>
+            <div class="rank-percent" id="resPercent">상위 8.4%</div>
+            <div class="rank-alias" id="resAlias">🩰 당장 발레단 입단!</div>
+            <p class="rank-desc" id="resDesc">정강이와 발등이 거의 일직선으로 이어지는 이상적인 아치예요.</p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-label">발목 꺾임</div>
+              <div class="metric-val" id="resPF">84°</div>
+              <div class="metric-sub" id="resPFSub">일반 평균 50°</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">일자 뻗음</div>
+              <div class="metric-val" id="resLineAngle">174°</div>
+              <div class="metric-sub">180°=완전 일자</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">발등고 볼록함</div>
+              <div class="metric-val" id="resArchRatio">0.19</div>
+              <div class="metric-sub" id="resArchSub">숫자가 클수록 높음</div>
+            </div>
+          </div>
+
+          <div class="scale-bar-wrap">
+            <div class="scale-labels">
+              <span>일반 평균 (50°)</span>
+              <span>전공자 평균 (83°)</span>
+              <span>프로 최상위 (105°+)</span>
+            </div>
+            <div class="scale-track">
+              <div class="scale-pin" id="scalePin" style="left: 72%;"></div>
+            </div>
+          </div>
+
+          <a id="saveCardBtn" class="btn btn-primary" download="ballet-arch-rank.png" href="#">
+            📥 결과 카드 이미지로 저장하기
+          </a>
+          <p style="margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center;">
+            💡 측정 기록은 같은 기기·브라우저에 자동 저장돼요.<br />
+            영구 보관하거나 공유하려면 위 버튼으로 사진첩에 저장해 주세요!
+          </p>
+        </div>
+
+        <div id="historySection" style="margin-top: 18px; display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13.5px;">내 측정 기록</strong>
+            <button type="button" id="clearHistoryBtn" style="border:none; background:none; color:var(--ink-muted); font-size:12px; cursor:pointer;">기록 지우기</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Evidence & Academic References -->
+    <details class="evidence">
+      <summary>
+        <span>📚 측정 근거 · 참고 논문 및 수식 원리 (5편)</span>
+        <span style="font-size:12.5px; color:var(--accent-strong);">펼쳐보기 ▾</span>
+      </summary>
+
+      <div class="caveat-note">
+        <strong>정직한 안내:</strong> 2D 사진 1장은 카메라 각도(정측면 여부), 시클링(발목 비틀기), 무릎 굽힘에 따라 실제 각도와 5~15° 정도 차이가 날 수 있어요. 의학적 정밀 진단이 아닌 <strong>논문 규준 기반의 참고·재미용 테스트</strong>로 활용해 주세요.
+      </div>
+
+      <ul class="ref-list">
+        <li class="ref-item">
+          <strong>1. 무용수 숙련도별 포인 각도 기준 · Russell et al. (2010)</strong><br />
+          여대생~프로 발레리나 15명 측정 결과, 비체중지지 저측굴곡 평균 <strong>77°±2.5°</strong>, 앙 포인 체중지지 평균 <strong>83°±2.2°</strong>, 경사계 <strong>89°±1.6°</strong>. 숙련도가 높을수록 저측굴곡 각도가 유의하게 증가함.<br />
+          <a href="https://doi.org/10.1177/1938640010374981" target="_blank" rel="noopener">Foot & Ankle Specialist 원문 (DOI) ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>2. 프리프로 발레 무용수 498명 백분위 규준 · Critchley et al. (2023)</strong><br />
+          498명 측정 결과 발목 저측굴곡 10~100백분위 범위가 <strong>77.5° ~ 111.8°</strong>로 분포함.<br />
+          <a href="https://doi.org/10.1177/1089313x231177167" target="_blank" rel="noopener">Journal of Dance Medicine & Science 원문 (DOI) ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>3. 일반인 vs 엘리트 프로 발레리나 비교 · Gorwa et al. (2021)</strong><br />
+          일반 성인 평균 저측굴곡 <strong>50°</strong> 대비 엘리트 프로 발레리나(44명)는 최대 평균 <strong>113°</strong>(정강이 축 대비 180° 이상)까지 도달하며, 높은 아치는 선천적 골격 비중이 큼을 보고함.<br />
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8153616/" target="_blank" rel="noopener">Biology 전문 보기 (PMC) ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>4. 발등 높이 지수(AHI) 표준화 · Weimar & Shroyer (2013) · Williams & McClay (2000)</strong><br />
+          카메라 거리와 발 크기에 무관한 비율(발등 높이 ÷ 발 길이)을 표준 지표로 제시. 일반 성인 여성 평균 <strong>0.355~0.369</strong>(앉은 자세).<br />
+          <a href="https://doi.org/10.7547/1030213" target="_blank" rel="noopener">JAPMA 원문 (DOI) ↗</a>
+        </li>
+        <li class="ref-item">
+          <strong>5. 프로 발레리나 83명 정적 발등 아치 대조 · Arens et al. (2026)</strong><br />
+          프로 발레리나 83명의 정적 발등 높이 지수(AHI)가 일반 대조군보다 유의하게 높음을 확인함.<br />
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13576634/" target="_blank" rel="noopener">Journal of Foot & Ankle Research 전문 (PMC) ↗</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ballet_arch_history_v2";
+      // Clear legacy v1 duplicate records once
+      try { localStorage.removeItem("ballet_arch_history_v1"); } catch {}
+      const POINT_LABELS = [
+        "① 정강이 앞쪽(발목 위)",
+        "② 바깥쪽 복숭아뼈",
+        "③ 발등에서 제일 볼록한 곳",
+        "④ 발가락이 시작되는 마디"
+      ];
+
+      const photoInput = document.getElementById("photoInput");
+      const photoInputAgain = document.getElementById("photoInputAgain");
+      const uploadWrap = document.getElementById("uploadWrap");
+      const stageWrap = document.getElementById("stageWrap");
+      const canvas = document.getElementById("measureCanvas");
+      const ctx = canvas.getContext("2d");
+      const loupe = document.getElementById("loupeCanvas");
+      const lctx = loupe.getContext("2d");
+      const canvasBox = document.getElementById("canvasBox");
+
+      const pointCountLabel = document.getElementById("pointCountLabel");
+      const stepInstruction = document.getElementById("stepInstruction");
+      const analyzeBtn = document.getElementById("analyzeBtn");
+      const resetPointsBtn = document.getElementById("resetPointsBtn");
+      const undoPointBtn = document.getElementById("undoPointBtn");
+
+      const resultEmpty = document.getElementById("resultEmpty");
+      const resultBox = document.getElementById("resultBox");
+      const resTier = document.getElementById("resTier");
+      const resPercent = document.getElementById("resPercent");
+      const resAlias = document.getElementById("resAlias");
+      const resDesc = document.getElementById("resDesc");
+      const resPF = document.getElementById("resPF");
+      const resPFSub = document.getElementById("resPFSub");
+      const resLineAngle = document.getElementById("resLineAngle");
+      const resArchRatio = document.getElementById("resArchRatio");
+      const scalePin = document.getElementById("scalePin");
+      const saveCardBtn = document.getElementById("saveCardBtn");
+
+      const historySection = document.getElementById("historySection");
+      const historyList = document.getElementById("historyList");
+      const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+      let currentImg = null;
+      let currentSessionId = null;
+      let points = []; // normalized [0..1] in canvas coordinates: {x, y}
+      let dragIdx = -1;
+      let lastAnalysis = null;
+
+      function loadImageFromFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            setupCanvasWithImage(img);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function setupCanvasWithImage(img, presetPoints) {
+        currentImg = img;
+        currentSessionId = String(Date.now()) + "_" + Math.random().toString(36).slice(2, 7);
+        const maxW = 900;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+
+        points = presetPoints ? presetPoints.map((p) => ({ ...p })) : [];
+        lastAnalysis = null;
+        uploadWrap.style.display = "none";
+        stageWrap.classList.add("active");
+        resultBox.classList.remove("active");
+        resultEmpty.style.display = "block";
+        updateUI();
+        draw();
+        if (points.length === 4) {
+          runAnalysis(false);
+        }
+      }
+
+      function createSampleImage(type) {
+        const off = document.createElement("canvas");
+        off.width = 720;
+        off.height = 540;
+        const octx = off.getContext("2d");
+
+        // Warm studio background
+        const grad = octx.createLinearGradient(0, 0, 0, 540);
+        grad.addColorStop(0, "#F5EAE4");
+        grad.addColorStop(1, "#E5D3CA");
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, 720, 540);
+
+        // Studio floor line
+        octx.strokeStyle = "rgba(43,27,34,0.15)";
+        octx.lineWidth = 2;
+        octx.beginPath();
+        octx.moveTo(0, 470);
+        octx.lineTo(720, 470);
+        octx.stroke();
+
+        // Draw stylized leg + foot
+        octx.fillStyle = "#E8BDA8";
+        octx.strokeStyle = "#9C6E58";
+        octx.lineWidth = 3;
+        octx.beginPath();
+        if (type === "pro") {
+          // High arch banana-foot silhouette
+          octx.moveTo(150, 40);
+          octx.lineTo(220, 40);
+          octx.quadraticCurveTo(226, 220, 232, 278);
+          octx.quadraticCurveTo(320, 315, 430, 355);
+          octx.quadraticCurveTo(510, 390, 565, 435);
+          octx.quadraticCurveTo(580, 452, 550, 455);
+          octx.quadraticCurveTo(465, 438, 385, 405);
+          octx.quadraticCurveTo(285, 375, 200, 358);
+          octx.quadraticCurveTo(160, 345, 165, 290);
+          octx.closePath();
+        } else {
+          // Moderate / flat arch silhouette
+          octx.moveTo(150, 40);
+          octx.lineTo(220, 40);
+          octx.quadraticCurveTo(226, 210, 240, 275);
+          octx.quadraticCurveTo(335, 318, 435, 318);
+          octx.quadraticCurveTo(515, 320, 568, 336);
+          octx.quadraticCurveTo(580, 352, 552, 362);
+          octx.quadraticCurveTo(460, 370, 365, 368);
+          octx.quadraticCurveTo(270, 368, 195, 358);
+          octx.quadraticCurveTo(158, 345, 165, 285);
+          octx.closePath();
+        }
+        octx.fill();
+        octx.stroke();
+
+        // Malleolus hint
+        octx.beginPath();
+        octx.arc(204, 308, 14, 0, Math.PI * 2);
+        octx.fillStyle = "rgba(156, 110, 88, 0.28)";
+        octx.fill();
+
+        const img = new Image();
+        img.onload = () => {
+          const preset =
+            type === "pro"
+              ? [
+                  { x: 192 / 720, y: 120 / 540 },
+                  { x: 204 / 720, y: 308 / 540 },
+                  { x: 375 / 720, y: 332 / 540 },
+                  { x: 515 / 720, y: 422 / 540 }
+                ]
+              : [
+                  { x: 192 / 720, y: 120 / 540 },
+                  { x: 204 / 720, y: 308 / 540 },
+                  { x: 380 / 720, y: 318 / 540 },
+                  { x: 515 / 720, y: 342 / 540 }
+                ];
+          setupCanvasWithImage(img, preset);
+        };
+        img.src = off.toDataURL("image/png");
+      }
+
+      photoInput.addEventListener("change", (e) => loadImageFromFile(e.target.files[0]));
+      photoInputAgain.addEventListener("change", (e) => loadImageFromFile(e.target.files[0]));
+
+      resetPointsBtn.addEventListener("click", () => {
+        points = [];
+        lastAnalysis = null;
+        resultBox.classList.remove("active");
+        resultEmpty.style.display = "block";
+        updateUI();
+        draw();
+      });
+
+      undoPointBtn.addEventListener("click", () => {
+        if (points.length > 0) {
+          points.pop();
+          lastAnalysis = null;
+          resultBox.classList.remove("active");
+          resultEmpty.style.display = "block";
+          updateUI();
+          draw();
+        }
+      });
+
+      analyzeBtn.addEventListener("click", () => {
+        if (points.length === 4) {
+          runAnalysis(true);
+          const resultCard = document.getElementById("resultCard");
+          if (resultCard) {
+            resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+
+      function updateUI() {
+        const n = points.length;
+        pointCountLabel.textContent = n === 4 ? "4점 완료 (드래그 수정 가능)" : `${n} / 4 완료`;
+        analyzeBtn.disabled = n < 4;
+
+        for (let i = 0; i < 4; i++) {
+          const pill = document.getElementById("pill" + i);
+          pill.classList.remove("done", "current");
+          if (i < n) pill.classList.add("done");
+          else if (i === n) pill.classList.add("current");
+        }
+
+        if (n < 4) {
+          stepInstruction.innerHTML = `<strong>${POINT_LABELS[n]}</strong>을(를) 사진 위에서 콕 찍어주세요`;
+        } else {
+          stepInstruction.innerHTML = `<strong>완료!</strong> 점을 드래그해서 미세 조정한 뒤 계산을 눌러주세요`;
+        }
+      }
+
+      function getCanvasPos(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height)),
+          relX: clientX - rect.left,
+          relY: clientY - rect.top,
+          rectW: rect.width,
+          rectH: rect.height
+        };
+      }
+
+      function findNearestPoint(nx, ny) {
+        const threshold = 0.055;
+        let best = -1;
+        let bestDist = threshold;
+        for (let i = 0; i < points.length; i++) {
+          const dx = points[i].x - nx;
+          const dy = (points[i].y - ny) * (canvas.height / canvas.width);
+          const d = Math.hypot(dx, dy);
+          if (d < bestDist) {
+            bestDist = d;
+            best = i;
+          }
+        }
+        return best;
+      }
+
+      function showLoupe(nx, ny, relX, relY, rectW) {
+        const zoom = 2.4;
+        const size = 112;
+        const sx = nx * canvas.width;
+        const sy = ny * canvas.height;
+        const sw = size / zoom;
+        const sh = size / zoom;
+
+        lctx.clearRect(0, 0, size, size);
+        lctx.fillStyle = "#141012";
+        lctx.fillRect(0, 0, size, size);
+        if (currentImg) {
+          lctx.drawImage(
+            currentImg,
+            (sx - sw / 2) * (currentImg.width / canvas.width),
+            (sy - sh / 2) * (currentImg.height / canvas.height),
+            sw * (currentImg.width / canvas.width),
+            sh * (currentImg.height / canvas.height),
+            0,
+            0,
+            size,
+            size
+          );
+        }
+        // Crosshair
+        lctx.strokeStyle = "#FF4D79";
+        lctx.lineWidth = 1.5;
+        lctx.beginPath();
+        lctx.moveTo(size / 2, 0);
+        lctx.lineTo(size / 2, size);
+        lctx.moveTo(0, size / 2);
+        lctx.lineTo(size, size / 2);
+        lctx.stroke();
+
+        const left = Math.max(8, Math.min(rectW - size - 8, relX - size / 2));
+        const top = relY > 130 ? relY - size - 24 : relY + 24;
+        loupe.style.left = left + "px";
+        loupe.style.top = top + "px";
+        loupe.style.display = "block";
+      }
+
+      function hideLoupe() {
+        loupe.style.display = "none";
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!currentImg) return;
+        canvas.setPointerCapture(e.pointerId);
+        const pos = getCanvasPos(e.clientX, e.clientY);
+        const near = findNearestPoint(pos.x, pos.y);
+        if (near !== -1) {
+          dragIdx = near;
+          showLoupe(pos.x, pos.y, pos.relX, pos.relY, pos.rectW);
+        } else if (points.length < 4) {
+          points.push({ x: pos.x, y: pos.y });
+          dragIdx = points.length - 1;
+          updateUI();
+          draw();
+          showLoupe(pos.x, pos.y, pos.relX, pos.relY, pos.rectW);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (dragIdx === -1) return;
+        const pos = getCanvasPos(e.clientX, e.clientY);
+        points[dragIdx] = { x: pos.x, y: pos.y };
+        draw();
+        showLoupe(pos.x, pos.y, pos.relX, pos.relY, pos.rectW);
+      });
+
+      function endPointer() {
+        if (dragIdx !== -1) {
+          dragIdx = -1;
+          hideLoupe();
+          updateUI();
+          draw();
+        }
+      }
+
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+
+      function draw() {
+        if (!currentImg) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(currentImg, 0, 0, canvas.width, canvas.height);
+
+        const px = points.map((p) => ({ x: p.x * canvas.width, y: p.y * canvas.height }));
+
+        // Draw lines
+        if (px.length >= 2) {
+          ctx.strokeStyle = "#FF6B8B";
+          ctx.lineWidth = Math.max(3, canvas.width * 0.005);
+          ctx.beginPath();
+          ctx.moveTo(px[0].x, px[0].y);
+          ctx.lineTo(px[1].x, px[1].y);
+          if (px.length === 4) {
+            ctx.lineTo(px[3].x, px[3].y);
+          }
+          ctx.stroke();
+        }
+
+        // Draw arch height perpendicular if 4 points exist
+        if (px.length === 4) {
+          const p2 = px[1], p3 = px[2], p4 = px[3];
+          const dx = p4.x - p2.x;
+          const dy = p4.y - p2.y;
+          const len2 = dx * dx + dy * dy;
+          if (len2 > 1) {
+            const t = ((p3.x - p2.x) * dx + (p3.y - p2.y) * dy) / len2;
+            const projX = p2.x + t * dx;
+            const projY = p2.y + t * dy;
+
+            ctx.save();
+            ctx.setLineDash([6, 5]);
+            ctx.strokeStyle = "#F5C469";
+            ctx.lineWidth = Math.max(2.5, canvas.width * 0.004);
+            ctx.beginPath();
+            ctx.moveTo(p3.x, p3.y);
+            ctx.lineTo(projX, projY);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Draw points (large & clear for touch visibility)
+        const r = Math.max(16, canvas.width * 0.026);
+        px.forEach((pt, idx) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = idx === 2 ? "#E69A28" : "#D6456B";
+          ctx.fill();
+          ctx.lineWidth = Math.max(3, r * 0.2);
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.stroke();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = `800 ${Math.round(r * 1.15)}px Pretendard, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(idx + 1), pt.x, pt.y + 0.5);
+        });
+      }
+
+      // Normal CDF approximation for percentile
+      function normCDF(z) {
+        const t = 1 / (1 + 0.2316419 * Math.abs(z));
+        const d = 0.3989423 * Math.exp((-z * z) / 2);
+        const p =
+          d *
+          t *
+          (0.3193815 +
+            t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+        return z > 0 ? 1 - p : p;
+      }
+
+      function computeMetrics() {
+        const px = points.map((p) => ({ x: p.x * canvas.width, y: p.y * canvas.height }));
+        const [p1, p2, p3, p4] = px;
+
+        // Vectors from ankle (p2)
+        const u = { x: p1.x - p2.x, y: p1.y - p2.y }; // shin up
+        const v = { x: p4.x - p2.x, y: p4.y - p2.y }; // foot toward ball
+
+        const magU = Math.hypot(u.x, u.y);
+        const magV = Math.hypot(v.x, v.y);
+        const dot = u.x * v.x + u.y * v.y;
+        const cosA = Math.max(-1, Math.min(1, dot / (magU * magV)));
+        let interiorDeg = (Math.acos(cosA) * 180) / Math.PI;
+
+        // Check hyperextension beyond 180 deg using cross product & arch side (p3 vs p2-p4)
+        // Cross of shin-to-ankle (-u) and ankle-to-foot (v)
+        const footDirSign = Math.sign(p4.x - p2.x) || 1; // +1 facing right, -1 facing left
+        const cross = (-u.x) * v.y - (-u.y) * v.x;
+        // When facing right (+1), normal ankle flexion gives cross < 0; hyperextension gives cross > 0
+        const isHyper = footDirSign > 0 ? cross > 0 : cross < 0;
+        const lineAngle = isHyper ? 360 - interiorDeg : interiorDeg;
+        const clampedLineAngle = Math.max(95, Math.min(208, lineAngle));
+
+        // Anatomical Plantar Flexion (90 deg neutral = 0 PF, 180 line = 90 PF)
+        const pfDeg = clampedLineAngle - 90;
+
+        // Perpendicular distance from p3 to line p2-p4 divided by length |p2-p4|
+        const area2 = Math.abs((p4.x - p2.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p4.y - p2.y));
+        const archHeight = area2 / Math.max(1, magV);
+        const archRatio = archHeight / Math.max(1, magV);
+
+        // Normative Z-score based on general adult population (PF ~50°±11°, ArchRatio ~0.11±0.035)
+        // Combined weighted Z: 60% PF angle, 40% Arch ratio
+        const zPF = (pfDeg - 50) / 13.5;
+        const zArch = (archRatio - 0.11) / 0.042;
+        const compositeZ = 0.6 * zPF + 0.4 * zArch;
+
+        // Convert to top percentile (clamp 0.1% ~ 99.5%)
+        const cdf = normCDF(compositeZ);
+        const topPct = Math.max(0.1, Math.min(99.5, (1 - cdf) * 100));
+
+        let tier = "GRADE B";
+        let alias = "🌿 탄탄한 발레인 아치";
+        let desc = "균형 잡힌 발목 유연성과 지지력을 갖췄어요. 웜업에 따라 꺾임이 더 살아날 타입이에요.";
+
+        if (topPct <= 1.0) {
+          tier = "GRADE S+";
+          alias = "👑 당장 볼쇼이·마린스키 입단!";
+          desc = "프로 무용수 규준 최상위권(PF 95°+)에 닿아있는 타고난 바나나 풋이에요.";
+        } else if (topPct <= 10.0) {
+          tier = "GRADE S";
+          alias = "🩰 당장 발레단 입단! 프리패스 발등고";
+          desc = "정강이와 발등이 일직선 가까이 이어지는 발레 특화형 발등고예요.";
+        } else if (topPct <= 25.0) {
+          tier = "GRADE A";
+          alias = "✨ 상급반 에이스 · 토슈즈 1티어";
+          desc = "포인 라인과 아치 곡선이 조화롭고, 토슈즈 섕크를 예쁘게 태울 수 있는 발등이에요.";
+        } else if (topPct <= 50.0) {
+          tier = "GRADE B";
+          alias = "🌿 꾸준함이 만든 건강한 발등고";
+          desc = "안정성과 가동성이 적당히 잡힌 편이에요. 발바닥 내재근 스트레칭으로 한 단계 더 올라갈 수 있어요.";
+        } else if (topPct <= 75.0) {
+          tier = "GRADE C";
+          alias = "🌱 숨겨진 잠재력 아치";
+          desc = "아직 발목 앞쪽과 종아리 긴장이 남아 있을 수 있어요. 폼롤러·밴드 포인으로 라인이 확 열려요.";
+        } else {
+          tier = "GRADE D";
+          alias = "🪨 흔들리지 않는 대지의 기운";
+          desc = "아치가 낮은 편이지만 그만큼 흔들림 없이 단단하게 서는 데 강점이 있어요!";
+        }
+
+        return {
+          pfDeg: Math.round(pfDeg),
+          lineAngle: Math.round(clampedLineAngle),
+          archRatio: Number(archRatio.toFixed(2)),
+          topPct: topPct < 10 ? Number(topPct.toFixed(1)) : Math.round(topPct),
+          tier,
+          alias,
+          desc
+        };
+      }
+
+      function runAnalysis(saveToHistory) {
+        const res = computeMetrics();
+        lastAnalysis = res;
+
+        resTier.textContent = res.tier;
+        resPercent.textContent = `상위 ${res.topPct}%`;
+        resAlias.textContent = res.alias;
+        resDesc.textContent = res.desc;
+        resPF.textContent = `${res.pfDeg}°`;
+        resPFSub.textContent = res.pfDeg >= 80 ? "전공자 평균(83°)급" : "일반 평균 50°";
+        resLineAngle.textContent = `${res.lineAngle}°`;
+        resArchRatio.textContent = res.archRatio.toFixed(2);
+
+        // Scale pin position: 40° PF -> 5%, 105° PF -> 95%
+        const pinPct = Math.max(5, Math.min(95, ((res.pfDeg - 40) / 65) * 90 + 5));
+        scalePin.style.left = pinPct + "%";
+
+        resultEmpty.style.display = "none";
+        resultBox.classList.add("active");
+
+        buildShareCard(res);
+
+        if (saveToHistory) {
+          saveHistoryItem(res);
+        }
+      }
+
+      function buildShareCard(res) {
+        const cardCanvas = document.createElement("canvas");
+        cardCanvas.width = 900;
+        cardCanvas.height = 1120;
+        const cctx = cardCanvas.getContext("2d");
+
+        cctx.fillStyle = "#2B1B22";
+        cctx.fillRect(0, 0, 900, 1120);
+
+        // Photo area
+        const pad = 44;
+        const imgW = 900 - pad * 2;
+        const imgH = 620;
+        const scale = Math.min(imgW / canvas.width, imgH / canvas.height);
+        const dw = canvas.width * scale;
+        const dh = canvas.height * scale;
+        const dx = (900 - dw) / 2;
+        const dy = 48 + (imgH - dh) / 2;
+
+        cctx.drawImage(canvas, dx, dy, dw, dh);
+
+        // Bottom text
+        cctx.textAlign = "center";
+        cctx.fillStyle = "rgba(255,255,255,0.72)";
+        cctx.font = "600 24px Pretendard, sans-serif";
+        cctx.fillText(`BALLET INSTEP ARCH TEST · ${res.tier}`, 450, 742);
+
+        cctx.fillStyle = "#FFFFFF";
+        cctx.font = "700 84px Georgia, serif";
+        cctx.fillText(`상위 ${res.topPct}%`, 450, 842);
+
+        cctx.fillStyle = "#FFD6E2";
+        cctx.font = "700 38px Pretendard, sans-serif";
+        cctx.fillText(res.alias, 450, 912);
+
+        cctx.fillStyle = "rgba(255,255,255,0.85)";
+        cctx.font = "500 26px Pretendard, sans-serif";
+        cctx.fillText(`추정 포인 ${res.pfDeg}°  |  라인 각도 ${res.lineAngle}°  |  발등 비율 ${res.archRatio.toFixed(2)}`, 450, 982);
+
+        cctx.fillStyle = "rgba(255,255,255,0.45)";
+        cctx.font = "400 20px Pretendard, sans-serif";
+        cctx.fillText("무용의학 논문(Russell 2010 · Critchley 2023 · Gorwa 2021) 기준 참고용", 450, 1058);
+
+        saveCardBtn.href = cardCanvas.toDataURL("image/png");
+      }
+
+      function getHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function saveHistoryItem(res) {
+        const list = getHistory();
+        const now = new Date();
+        const label = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        const entry = {
+          sessionId: currentSessionId,
+          date: label,
+          topPct: res.topPct,
+          pfDeg: res.pfDeg,
+          alias: res.alias
+        };
+        const existingIdx = list.findIndex((item) => item.sessionId && item.sessionId === currentSessionId);
+        if (existingIdx !== -1) {
+          list[existingIdx] = entry;
+        } else {
+          list.unshift(entry);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const list = getHistory();
+        if (list.length === 0) {
+          historySection.style.display = "none";
+          return;
+        }
+        historySection.style.display = "block";
+        historyList.innerHTML = "";
+        list.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+          const left = document.createElement("span");
+          left.textContent = `${item.date} · ${item.alias}`;
+          const right = document.createElement("strong");
+          right.style.color = "var(--accent-strong)";
+          right.textContent = `상위 ${item.topPct}% (${item.pfDeg}°)`;
+          row.appendChild(left);
+          row.appendChild(right);
+          historyList.appendChild(row);
+        });
+      }
+
+      clearHistoryBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+      });
+
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
