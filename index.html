@@ -13,12 +13,12 @@
   <meta property="og:site_name" content="리나온어스" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="리나온어스 발등고 아치 랭킹 테스트" />
-  <meta property="og:description" content="사진 한 장으로 알아보는 발등 아치 테스트 · 리나온어스 발등고 아치 랭킹 테스트" />
+  <meta property="og:description" content="누가 누가 더 발등이 예쁜지, 지금 바로 도전해 보세요! · 리나온어스 발등고 테스트" />
   <meta property="og:url" content="https://ehanf12-ui.github.io/Ballet-arch-project/" />
   <meta property="og:image" content="https://ehanf12-ui.github.io/Ballet-arch-project/guide-foot.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="리나온어스 발등고 아치 랭킹 테스트" />
-  <meta name="twitter:description" content="사진 한 장으로 알아보는 발등 아치 테스트 · 리나온어스 발등고 아치 랭킹 테스트" />
+  <meta name="twitter:description" content="누가 누가 더 발등이 예쁜지, 지금 바로 도전해 보세요! · 리나온어스 발등고 테스트" />
 
   <!-- 웹폰트: Pretendard(한글 본문) + Google Fonts(제목/숫자). 실패 시 시스템 폰트로 자동 대체 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -293,6 +293,52 @@
     .btn-primary:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+    }
+
+    .btn-share {
+      margin-top: 8px;
+      background: linear-gradient(120deg, #933D55 0%, #B85D75 58%, #C98A6B 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      width: 100%;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .btn-share:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .share-note {
+      margin: 8px 0 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .share-note[hidden] { display: none; }
+
+    .copy-link-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      color: var(--accent-strong);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 8px 12px;
+      margin-top: 2px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
     }
 
     .btn-ghost {
@@ -595,7 +641,7 @@
     <header class="hero">
       <div class="hero-badge">🩰 재미로 보는 발등고 테스트</div>
       <h1 class="title">내 발등고, 상위 몇 %?</h1>
-      <p class="subtitle">사진 한 장으로 알아보는 발등 아치 테스트</p>
+      <p class="subtitle">누가 누가 더 발등이 예쁜지, 지금 바로 도전해 보세요!</p>
     </header>
 
     <div class="grid">
@@ -740,12 +786,19 @@
             </div>
           </div>
 
-          <a id="saveCardBtn" class="btn btn-primary" download="ballet-arch-rank.png" href="#">
+          <a id="saveCardBtn" class="btn btn-primary" download="rinaonearth-arch-result.png" href="#">
             📥 결과 카드 이미지로 저장하기
           </a>
-          <p style="margin: 8px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center;">
+          <button type="button" id="shareCardBtn" class="btn btn-share">
+            📲 인스타 스토리 · SNS 공유하기
+          </button>
+          <p id="shareNote" class="share-note" role="status" aria-live="polite" hidden></p>
+          <div style="text-align: center;">
+            <button type="button" id="copyLinkBtn" class="copy-link-btn">🔗 테스트 주소 복사</button>
+          </div>
+          <p style="margin: 4px 0 0; font-size: 12px; color: var(--ink-muted); text-align: center;">
             💡 측정 기록은 같은 기기·브라우저에 자동 저장돼요.<br />
-            영구 보관하거나 공유하려면 위 버튼으로 사진첩에 저장해 주세요!
+            인스타 스토리 공유는 바로 위 <strong>공유하기</strong> 버튼을 눌러 주세요!
           </p>
         </div>
 
@@ -803,6 +856,9 @@
   <script>
     (function () {
       const STORAGE_KEY = "ballet_arch_history_v2";
+      const SHARE_URL = "https://ehanf12-ui.github.io/Ballet-arch-project/";
+      const SHARE_FILE_NAME = "rinaonearth-arch-result.png";
+      const SHARE_HANDLE = "@rinaonearth";
       // Clear legacy v1 duplicate records once
       try { localStorage.removeItem("ballet_arch_history_v1"); } catch {}
       const POINT_LABELS = [
@@ -840,6 +896,9 @@
       const resArchRatio = document.getElementById("resArchRatio");
       const scalePin = document.getElementById("scalePin");
       const saveCardBtn = document.getElementById("saveCardBtn");
+      const shareCardBtn = document.getElementById("shareCardBtn");
+      const shareNote = document.getElementById("shareNote");
+      const copyLinkBtn = document.getElementById("copyLinkBtn");
 
       const historySection = document.getElementById("historySection");
       const historyList = document.getElementById("historyList");
@@ -850,6 +909,10 @@
       let points = []; // normalized [0..1] in canvas coordinates: {x, y}
       let dragIdx = -1;
       let lastAnalysis = null;
+      let lastCardCanvas = null;
+      let lastCardBlob = null;
+      let lastCardShareFile = null;
+      let copyFeedbackTimer = null;
 
       function loadImageFromFile(file) {
         if (!file) return;
@@ -1312,50 +1375,230 @@
       }
 
       function buildShareCard(res) {
+        const CARD_W = 900;
+        const CARD_H = 1240;
         const cardCanvas = document.createElement("canvas");
-        cardCanvas.width = 900;
-        cardCanvas.height = 1120;
+        cardCanvas.width = CARD_W;
+        cardCanvas.height = CARD_H;
         const cctx = cardCanvas.getContext("2d");
 
         cctx.fillStyle = "#2B1B22";
-        cctx.fillRect(0, 0, 900, 1120);
+        cctx.fillRect(0, 0, CARD_W, CARD_H);
 
         // Photo area
         const pad = 44;
-        const imgW = 900 - pad * 2;
+        const imgW = CARD_W - pad * 2;
         const imgH = 620;
         const scale = Math.min(imgW / canvas.width, imgH / canvas.height);
         const dw = canvas.width * scale;
         const dh = canvas.height * scale;
-        const dx = (900 - dw) / 2;
+        const dx = (CARD_W - dw) / 2;
         const dy = 48 + (imgH - dh) / 2;
 
         cctx.drawImage(canvas, dx, dy, dw, dh);
 
         // Bottom text
         cctx.textAlign = "center";
+        cctx.textBaseline = "alphabetic";
         cctx.fillStyle = "rgba(255,255,255,0.72)";
         cctx.font = "600 24px Pretendard, sans-serif";
-        cctx.fillText(`BALLET INSTEP ARCH TEST · ${res.tier}`, 450, 742);
+        cctx.fillText(`BALLET INSTEP ARCH TEST · ${res.tier}`, CARD_W / 2, 742);
 
         cctx.fillStyle = "#FFFFFF";
         cctx.font = "700 84px Georgia, serif";
-        cctx.fillText(`상위 ${res.topPct}%`, 450, 842);
+        cctx.fillText(`상위 ${res.topPct}%`, CARD_W / 2, 842);
 
         cctx.fillStyle = "#FFD6E2";
         cctx.font = "700 38px Pretendard, sans-serif";
-        cctx.fillText(res.alias, 450, 912);
+        cctx.fillText(res.alias, CARD_W / 2, 912);
 
         cctx.fillStyle = "rgba(255,255,255,0.85)";
         cctx.font = "500 26px Pretendard, sans-serif";
-        cctx.fillText(`추정 포인 ${res.pfDeg}°  |  라인 각도 ${res.lineAngle}°  |  발등 비율 ${res.archRatio.toFixed(2)}`, 450, 982);
+        cctx.fillText(`추정 포인 ${res.pfDeg}°  |  라인 각도 ${res.lineAngle}°  |  발등 비율 ${res.archRatio.toFixed(2)}`, CARD_W / 2, 982);
 
         cctx.fillStyle = "rgba(255,255,255,0.45)";
         cctx.font = "400 20px Pretendard, sans-serif";
-        cctx.fillText("무용의학 논문(Russell 2010 · Critchley 2023 · Gorwa 2021) 기준 참고용", 450, 1058);
+        cctx.fillText("무용의학 논문(Russell 2010 · Critchley 2023 · Gorwa 2021) 기준 참고용", CARD_W / 2, 1052);
 
+        // Footer watermark: hairline divider + @rinaonearth + test URL
+        const footerGrad = cctx.createLinearGradient(90, 0, CARD_W - 90, 0);
+        footerGrad.addColorStop(0, "rgba(255,255,255,0)");
+        footerGrad.addColorStop(0.5, "rgba(255,214,226,0.38)");
+        footerGrad.addColorStop(1, "rgba(255,255,255,0)");
+        cctx.strokeStyle = footerGrad;
+        cctx.lineWidth = 1.5;
+        cctx.beginPath();
+        cctx.moveTo(90, 1094);
+        cctx.lineTo(CARD_W - 90, 1094);
+        cctx.stroke();
+
+        cctx.fillStyle = "#FFD6E2";
+        cctx.font = "italic 700 34px Georgia, 'Bodoni Moda', serif";
+        cctx.fillText(SHARE_HANDLE, CARD_W / 2, 1148);
+
+        cctx.fillStyle = "rgba(255,255,255,0.62)";
+        cctx.font = "500 21px 'JetBrains Mono', ui-monospace, Menlo, monospace";
+        cctx.fillText("ehanf12-ui.github.io/Ballet-arch-project", CARD_W / 2, 1190);
+
+        lastCardCanvas = cardCanvas;
+        lastCardBlob = null;
+        lastCardShareFile = null;
         saveCardBtn.href = cardCanvas.toDataURL("image/png");
+
+        // 공유용 PNG Blob/File 미리 생성 (클릭 순간 동기적으로 navigator.share 호출 가능)
+        if (typeof cardCanvas.toBlob === "function") {
+          cardCanvas.toBlob((blob) => {
+            if (!blob || lastCardCanvas !== cardCanvas) return;
+            lastCardBlob = blob;
+            try {
+              lastCardShareFile = new File([blob], SHARE_FILE_NAME, { type: "image/png" });
+            } catch {
+              lastCardShareFile = null;
+            }
+          }, "image/png");
+        }
+
+        hideShareNote();
       }
+
+      function ensureShareFile() {
+        if (lastCardShareFile) return Promise.resolve(lastCardShareFile);
+        if (!lastCardCanvas) return Promise.resolve(null);
+        return new Promise((resolve) => {
+          lastCardCanvas.toBlob((blob) => {
+            if (!blob) { resolve(null); return; }
+            lastCardBlob = blob;
+            try {
+              lastCardShareFile = new File([blob], SHARE_FILE_NAME, { type: "image/png" });
+              resolve(lastCardShareFile);
+            } catch {
+              resolve(null);
+            }
+          }, "image/png");
+        });
+      }
+
+      function showShareNote(message) {
+        shareNote.textContent = message;
+        shareNote.hidden = false;
+      }
+
+      function hideShareNote() {
+        shareNote.hidden = true;
+        shareNote.textContent = "";
+      }
+
+      function downloadBlob(blob) {
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = SHARE_FILE_NAME;
+          a.rel = "noopener";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 15000);
+        } catch {
+          // 다운로드를 지원하지 않는 환경은 안내 문구로 이어서 처리
+        }
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // 권한이 막힌 인앱 브라우저 등 → 아래 레거시 방식으로 재시도
+          }
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.width = "1px";
+          ta.style.height = "1px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand("copy");
+          ta.remove();
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      async function runShareFallback(fileOrBlob) {
+        const blob = fileOrBlob || lastCardBlob;
+        if (blob) downloadBlob(blob);
+        const copied = await copyText(SHARE_URL);
+        if (copied) {
+          showShareNote("이미지가 저장되고 주소가 복사되었어요! 인스타 스토리에 사진을 올리고 링크를 붙여 넣어 보세요.");
+        } else if (blob) {
+          showShareNote("이미지가 저장되었어요! 아래 '테스트 주소 복사' 버튼을 눌러 주소를 복사해 인스타 스토리 링크에 붙여 넣어 보세요.");
+        } else {
+          showShareNote("주소를 자동으로 복사하지 못했어요. 아래 '테스트 주소 복사' 버튼을 눌러 주소를 복사해 보세요.");
+        }
+      }
+
+      function tryNativeShare(file) {
+        if (!file || !navigator.share || !navigator.canShare) return false;
+        try {
+          if (!navigator.canShare({ files: [file] })) return false;
+        } catch {
+          return false;
+        }
+        // iOS Safari / Instagram Stories 호환: files만 + 빈 title (text·url을 함께 넘기면 스토리 옵션이 사라짐)
+        try {
+          const sharePromise = navigator.share({ files: [file], title: "" });
+          if (sharePromise && typeof sharePromise.catch === "function") {
+            sharePromise.catch((err) => {
+              if (err && err.name === "AbortError") return; // 사용자가 공유 시트를 직접 닫은 경우
+              runShareFallback(file);
+            });
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return true;
+          return false;
+        }
+        return true;
+      }
+
+      shareCardBtn.addEventListener("click", async () => {
+        if (!lastCardCanvas) return;
+        hideShareNote();
+        // 클릭 제스처 안에서 바로 공유 시트를 열기 위해 미리 만들어 둔 File을 먼저 시도
+        if (tryNativeShare(lastCardShareFile)) return;
+        shareCardBtn.disabled = true;
+        try {
+          const file = lastCardShareFile || (await ensureShareFile());
+          if (tryNativeShare(file)) return;
+          await runShareFallback(file);
+        } finally {
+          shareCardBtn.disabled = false;
+        }
+      });
+
+      copyLinkBtn.addEventListener("click", async () => {
+        const ok = await copyText(SHARE_URL);
+        if (ok) {
+          copyLinkBtn.textContent = "✅ 테스트 주소가 복사됐어요!";
+          clearTimeout(copyFeedbackTimer);
+          copyFeedbackTimer = setTimeout(() => {
+            copyLinkBtn.textContent = "🔗 테스트 주소 복사";
+          }, 2400);
+        } else {
+          showShareNote(`주소를 자동으로 복사하지 못했어요. 길게 눌러 복사해 주세요: ${SHARE_URL}`);
+        }
+      });
 
       function getHistory() {
         try {
